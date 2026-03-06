@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GameZone - портал о видеоиграх, новости, обзоры, рекомендации">
+    <title>GameZone - Портал о видеоиграх</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #2D3142;
+            --accent-color: #FF6584;
+            --background-color: #F8F9FA;
+            --text-color: #212529;
+            --light-gray: #E9ECEF;
+            --success-color: #28A745;
+            --error-color: #DC3545;
+            --white: #FFFFFF;
+            
+            --font-primary: 'Inter', sans-serif;
+            --font-heading: 'Poppins', sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-xxl: 4rem;
+            
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 20px;
+            
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-primary);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            overflow-x: hidden;
+        }
+        
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-color);
+        }
+        
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: var(--spacing-xs);
+        }
+        
+        .burger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .burger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .burger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+
+        
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,165.3C384,171,480,149,576,133.3C672,117,768,107,864,122.7C960,139,1056,181,1152,181.3C1248,181,1344,139,1392,117.3L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.3;
+        }
+        
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            animation: fadeInLeft 0.8s ease;
+        }
+        
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+        
+        .highlight {
+            background: linear-gradient(to right, #FF6584, #FFB88C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-description {
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 0.8s ease;
+        }
+        
+        .hero-image-placeholder {
+            font-size: 15rem;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: #5a52d5;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        
+        section {
+            padding: var(--spacing-xxl) 0;
+        }
+        
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            color: var(--secondary-color);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: #6c757d;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        
+        .featured-games, .games-catalog {
+            background: var(--white);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .game-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .game-image {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .game-image-placeholder {
+            font-size: 5rem;
+            opacity: 0.3;
+        }
+        
+        .game-badge {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .game-content {
+            padding: var(--spacing-md);
+        }
+        
+        .game-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--secondary-color);
+        }
+        
+        .game-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .stars {
+            color: #FFD700;
+        }
+        
+        .rating-value {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .game-description {
+            color: #6c757d;
+            margin-bottom: var(--spacing-md);
+            font-size: 0.9rem;
+        }
+        
+        .game-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+
+        
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        
+        .newsletter {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+        
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .newsletter-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .newsletter-description {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+        }
+        
+        .newsletter-input:focus {
+            outline: 2px solid var(--primary-color);
+        }
+
+        
+        .footer {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: var(--spacing-xxl) 0 var(--spacing-md);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .footer-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-color);
+        }
+        
+        .footer-subtitle {
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .footer-text {
+            margin-bottom: var(--spacing-md);
+            opacity: 0.8;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .footer-links a, .footer-links span {
+            opacity: 0.8;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .footer-links a:hover, .footer-links span:hover {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+        
+        .social-link {
+            display: flex;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+        
+        .social-link:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+        
+        .footer-bottom p {
+            margin-bottom: var(--spacing-xs);
+        }
+
+        
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .page-description {
+            font-size: 1.125rem;
+            opacity: 0.9;
+        }
+
+        
+        .about-section {
+            background: var(--white);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+        
+        .content-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .content-paragraph {
+            margin-bottom: var(--spacing-md);
+            color: #6c757d;
+            line-height: 1.8;
+        }
+        
+        .about-image-placeholder {
+            font-size: 10rem;
+            text-align: center;
+            opacity: 0.3;
+        }
+
+        
+        .values-section {
+            background: var(--background-color);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .value-card {
+            background: var(--white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .value-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .value-description {
+            color: #6c757d;
+        }
+        
+        
+        .team-section {
+            background: var(--white);
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .team-card {
+            background: var(--background-color);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .team-avatar {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .team-name {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .team-role {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .team-bio {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        
+        .filter-section {
+            background: var(--white);
+            padding: var(--spacing-lg) 0;
+        }
+        
+        .filter-controls {
+            text-align: center;
+        }
+        
+        .filter-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--secondary-color);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: var(--background-color);
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: var(--spacing-xxl) 0;
+            font-size: 1.25rem;
+            color: #6c757d;
+        }
+        
+
+        
+        .news-section {
+            background: var(--white);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        .news-card {
+            background: var(--background-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .news-card.featured {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .news-image {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .news-card.featured .news-image {
+            height: 100%;
+        }
+        
+        .news-image-placeholder {
+            font-size: 5rem;
+            opacity: 0.3;
+        }
+        
+        .news-badge {
+            position: absolute;
+            top: var(--spacing-sm);
+            left: var(--spacing-sm);
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .news-content {
+            padding: var(--spacing-md);
+        }
+        
+        .news-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+        
+        .news-category {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .news-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .news-card.featured .news-title {
+            font-size: 1.75rem;
+        }
+        
+        .news-excerpt {
+            color: #6c757d;
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .news-link {
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .news-link:hover {
+            color: var(--accent-color);
+        }
+        
+
+        
+        .contact-section {
+            background: var(--white);
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--spacing-xxl);
+        }
+        
+        .contact-form-container {
+            background: var(--background-color);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .form-input {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-input.error {
+            border-color: var(--error-color);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            cursor: pointer;
+        }
+        
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .form-message {
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin-top: var(--spacing-md);
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .form-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .form-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+        
+        .info-block {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: var(--background-color);
+            border-radius: var(--radius-md);
+        }
+        
+        .info-icon {
+            font-size: 2rem;
+        }
+        
+        .info-title {
+            font-family: var(--font-heading);
+            font-size: 1.125rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .info-text {
+            color: #6c757d;
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .social-links-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+        
+        .social-link-vertical {
+            color: var(--primary-color);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .social-link-vertical:hover {
+            color: var(--accent-color);
+        }
+        
+
+        
+        .faq-section {
+            background: var(--background-color);
+        }
+        
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--white);
+            margin-bottom: var(--spacing-md);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .faq-question {
+            width: 100%;
+            padding: var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+        
+        .faq-question:hover {
+            background: var(--background-color);
+        }
+        
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+        
+        .faq-answer p {
+            padding: 0 var(--spacing-md) var(--spacing-md);
+            color: #6c757d;
+        }
+        
+
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md);
+        }
+        
+        .modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: var(--spacing-xl);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            background: var(--error-color);
+            color: var(--white);
+        }
+        
+
+        
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            z-index: 999;
+        }
+        
+        .scroll-top-btn:hover {
+            background: var(--accent-color);
+            transform: translateY(-5px);
+        }
+        
+        .scroll-top-btn.show {
+            display: flex;
+        }
+        
+
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+
+        
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-image-placeholder {
+                font-size: 10rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-card.featured {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .burger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 70%;
+                height: calc(100vh - 70px);
+                background: var(--white);
+                flex-direction: column;
+                padding: var(--spacing-lg);
+                box-shadow: var(--shadow-lg);
+                transition: right 0.3s ease;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-link {
+                padding: var(--spacing-sm) 0;
+                border-bottom: 1px solid var(--light-gray);
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-description {
+                font-size: 1rem;
+            }
+            
+            .hero-image-placeholder {
+                font-size: 6rem;
+            }
+            
+            .section-title {
+                font-size: 1.75rem;
+            }
+            
+            section {
+                padding: var(--spacing-xl) 0;
+            }
+            
+            .games-grid,
+            .values-grid,
+            .team-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-buttons {
+                justify-content: flex-start;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+            
+            .hero-title {
+                font-size: 1.75rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .container {
+                padding: 0 var(--spacing-sm);
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo" onclick="showPage('home')">
+                    <span class="logo-icon">🎮</span>
+                    <span class="logo-text">GameZone</span>
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><span class="nav-link active" data-page="home">Главная</span></li>
+                    <li><span class="nav-link" data-page="about">О проекте</span></li>
+                    <li><span class="nav-link" data-page="games">Каталог игр</span></li>
+                    <li><span class="nav-link" data-page="news">Новости</span></li>
+                    <li><span class="nav-link" data-page="contact">Контакты</span></li>
+                </ul>
+                
+                <button class="burger" id="burger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+
+    <main id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Добро пожаловать в <span class="highlight">GameZone</span></h1>
+                    <p class="hero-description">
+                        Ваш надежный источник информации о мире видеоигр. 
+                        Обзоры, новости и рекомендации для настоящих геймеров.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('games')">Каталог игр</button>
+                        <button class="btn btn-secondary" onclick="showPage('about')">Узнать больше</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-image-placeholder">🎮</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Games Section -->
+        <section class="featured-games">
+            <div class="container">
+                <h2 class="section-title">Популярные игры</h2>
+                <p class="section-subtitle">Топ игр этого месяца по мнению нашего сообщества</p>
+                
+                <div class="games-grid">
+                    <article class="game-card" data-category="action">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">🎯</div>
+                            <span class="game-badge">Action</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Cyber Warriors 2077</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-value">9.5/10</span>
+                            </div>
+                            <p class="game-description">Футуристический шутер с открытым миром и захватывающим сюжетом.</p>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game1')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="rpg">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">⚔️</div>
+                            <span class="game-badge">RPG</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Fantasy Legends</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-value">9.8/10</span>
+                            </div>
+                            <p class="game-description">Эпическая RPG в фэнтезийном мире с тысячами квестов.</p>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game2')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="strategy">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">🏰</div>
+                            <span class="game-badge">Strategy</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Empire Builder</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-value">8.7/10</span>
+                            </div>
+                            <p class="game-description">Стройте империю, управляйте ресурсами и захватывайте территории.</p>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game3')">Подробнее</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Обзоров игр</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-number" data-target="10000">0</div>
+                        <div class="stat-label">Активных пользователей</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">Наград и достижений</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-number" data-target="1000">0</div>
+                        <div class="stat-label">Игр в каталоге</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2 class="newsletter-title">Подпишитесь на рассылку</h2>
+                    <p class="newsletter-description">Получайте свежие новости и обзоры игр прямо на вашу почту!</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input 
+                            type="email" 
+                            class="newsletter-input" 
+                            placeholder="Введите ваш email"
+                            id="newsletterEmail"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary">Подписаться</button>
+                    </form>
+                    <div class="form-message" id="newsletterMessage"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <main id="about" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">О проекте GameZone</h1>
+                <p class="page-description">Узнайте больше о нашей миссии и команде</p>
+            </div>
+        </section>
+
+        <section class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="content-title">Наша миссия</h2>
+                        <p class="content-paragraph">
+                            GameZone создан для того, чтобы предоставить геймерам полную и объективную 
+                            информацию о мире видеоигр. Мы стремимся быть надежным источником обзоров, 
+                            новостей и рекомендаций для игроков всех уровней.
+                        </p>
+                        <p class="content-paragraph">
+                            Наша команда состоит из увлеченных геймеров и профессиональных журналистов, 
+                            которые тщательно тестируют каждую игру перед публикацией обзора.
+                        </p>
+                    </div>
+                    <div class="about-image">
+                        <div class="about-image-placeholder">🎯</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="values-section">
+            <div class="container">
+                <h2 class="section-title">Наши ценности</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">✨</div>
+                        <h3 class="value-title">Качество</h3>
+                        <p class="value-description">Мы публикуем только проверенную и достоверную информацию</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🎮</div>
+                        <h3 class="value-title">Страсть</h3>
+                        <p class="value-description">Мы любим игры и делимся этой любовью с нашими читателями</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">👥</div>
+                        <h3 class="value-title">Сообщество</h3>
+                        <p class="value-description">Мы создаем пространство для общения геймеров</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🚀</div>
+                        <h3 class="value-title">Инновации</h3>
+                        <p class="value-description">Мы следим за последними трендами игровой индустрии</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="container">
+                <h2 class="section-title">Наша команда</h2>
+                <p class="section-subtitle">Профессионалы, которые создают контент для вас</p>
+                
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">👨‍💻</div>
+                        <h3 class="team-name">Алексей Иванов</h3>
+                        <p class="team-role">Главный редактор</p>
+                        <p class="team-bio">10 лет опыта в игровой журналистике</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">👩‍💻</div>
+                        <h3 class="team-name">Мария Петрова</h3>
+                        <p class="team-role">Обозреватель</p>
+                        <p class="team-bio">Специалист по RPG и инди-играм</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-avatar">👨‍🎨</div>
+                        <h3 class="team-name">Дмитрий Сидоров</h3>
+                        <p class="team-role">Дизайнер</p>
+                        <p class="team-bio">Создает уникальный визуальный стиль</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="games" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Каталог игр</h1>
+                <p class="page-description">Найдите свою следующую любимую игру</p>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <div class="container">
+                <div class="filter-controls">
+                    <h2 class="filter-title">Фильтр по жанрам</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Все игры</button>
+                        <button class="filter-btn" data-filter="action">Action</button>
+                        <button class="filter-btn" data-filter="rpg">RPG</button>
+                        <button class="filter-btn" data-filter="strategy">Strategy</button>
+                        <button class="filter-btn" data-filter="adventure">Adventure</button>
+                        <button class="filter-btn" data-filter="sports">Sports</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="games-catalog">
+            <div class="container">
+                <div class="games-grid" id="gamesGrid">
+                    <article class="game-card" data-category="action">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">🎯</div>
+                            <span class="game-badge">Action</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Cyber Warriors 2077</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-value">9.5/10</span>
+                            </div>
+                            <p class="game-description">Футуристический шутер с открытым миром.</p>
+                            <div class="game-meta">
+                                <span>🗓 2023</span>
+                                <span>💻 PC, PS5, Xbox</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game1')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="action">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">💥</div>
+                            <span class="game-badge">Action</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Battle Royale Arena</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-value">8.8/10</span>
+                            </div>
+                            <p class="game-description">Королевская битва с уникальными персонажами.</p>
+                            <div class="game-meta">
+                                <span>🗓 2024</span>
+                                <span>💻 PC, Mobile</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game4')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="rpg">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">⚔️</div>
+                            <span class="game-badge">RPG</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Fantasy Legends</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-value">9.8/10</span>
+                            </div>
+                            <p class="game-description">Эпическая RPG в фэнтезийном мире.</p>
+                            <div class="game-meta">
+                                <span>🗓 2023</span>
+                                <span>💻 PC, PS5, Xbox, Switch</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game2')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="rpg">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">🐉</div>
+                            <span class="game-badge">RPG</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Dragon Quest Chronicles</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐⭐</span>
+                                <span class="rating-value">9.2/10</span>
+                            </div>
+                            <p class="game-description">Классическая JRPG с пошаговыми боями.</p>
+                            <div class="game-meta">
+                                <span>🗓 2023</span>
+                                <span>💻 PS5, Switch</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game5')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="strategy">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">🏰</div>
+                            <span class="game-badge">Strategy</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Empire Builder</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-value">8.7/10</span>
+                            </div>
+                            <p class="game-description">Стройте империю и захватывайте территории.</p>
+                            <div class="game-meta">
+                                <span>🗓 2024</span>
+                                <span>💻 PC</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game3')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="strategy">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">⚡</div>
+                            <span class="game-badge">Strategy</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Tactical Commander</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-value">8.5/10</span>
+                            </div>
+                            <p class="game-description">Тактическая стратегия с реалистичным боем.</p>
+                            <div class="game-meta">
+                                <span>🗓 2023</span>
+                                <span>💻 PC, Xbox</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game6')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="adventure">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">🗺️</div>
+                            <span class="game-badge">Adventure</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Lost Island Mystery</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-value">8.9/10</span>
+                            </div>
+                            <p class="game-description">Исследуйте таинственный остров.</p>
+                            <div class="game-meta">
+                                <span>🗓 2024</span>
+                                <span>💻 PC, PS5, Xbox</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game7')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="sports">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">⚽</div>
+                            <span class="game-badge">Sports</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Pro Soccer 2024</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-value">8.6/10</span>
+                            </div>
+                            <p class="game-description">Реалистичный футбольный симулятор.</p>
+                            <div class="game-meta">
+                                <span>🗓 2024</span>
+                                <span>💻 All platforms</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game8')">Подробнее</button>
+                        </div>
+                    </article>
+
+                    <article class="game-card" data-category="sports">
+                        <div class="game-image">
+                            <div class="game-image-placeholder">🏀</div>
+                            <span class="game-badge">Sports</span>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">Street Basketball</h3>
+                            <div class="game-rating">
+                                <span class="stars">⭐⭐⭐⭐</span>
+                                <span class="rating-value">8.3/10</span>
+                            </div>
+                            <p class="game-description">Динамичный уличный баскетбол.</p>
+                            <div class="game-meta">
+                                <span>🗓 2023</span>
+                                <span>💻 PC, Mobile</span>
+                            </div>
+                            <button class="btn btn-small btn-primary" onclick="openModal('game9')">Подробнее</button>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="no-results" id="noResults" style="display: none;">
+                    <p>😔 Игр в этой категории пока нет</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="news" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Новости игровой индустрии</h1>
+                <p class="page-description">Актуальные новости и анонсы</p>
+            </div>
+        </section>
+
+        <section class="news-section">
+            <div class="container">
+                <div class="news-grid">
+                    <article class="news-card featured">
+                        <div class="news-image">
+                            <div class="news-image-placeholder">📰</div>
+                            <span class="news-badge">Главная новость</span>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">15 мая 2024</span>
+                                <span class="news-category">Анонсы</span>
+                            </div>
+                            <h2 class="news-title">Анонсирована новая часть легендарной серии</h2>
+                            <p class="news-excerpt">
+                                Разработчики наконец-то представили долгожданное продолжение культовой франшизы.
+                            </p>
+                            <span class="news-link">Читать полностью →</span>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <div class="news-image-placeholder">🎯</div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">14 мая 2024</span>
+                                <span class="news-category">Обновления</span>
+                            </div>
+                            <h3 class="news-title">Cyber Warriors получила масштабное обновление</h3>
+                            <p class="news-excerpt">Новый патч добавляет 20 миссий, новое оружие и исправляет баги.</p>
+                            <span class="news-link">Читать полностью →</span>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <div class="news-image-placeholder">⚔️</div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">13 мая 2024</span>
+                                <span class="news-category">Рецензии</span>
+                            </div>
+                            <h3 class="news-title">Fantasy Legends побила рекорды продаж</h3>
+                            <p class="news-excerpt">Новая RPG стала самой продаваемой игрой месяца.</p>
+                            <span class="news-link">Читать полностью →</span>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <div class="news-image-placeholder">🏆</div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">12 мая 2024</span>
+                                <span class="news-category">Киберспорт</span>
+                            </div>
+                            <h3 class="news-title">Определился чемпион мирового турнира</h3>
+                            <p class="news-excerpt">Команда Team Alpha одержала победу в финале.</p>
+                            <span class="news-link">Читать полностью →</span>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <div class="news-image-placeholder">🎮</div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">11 мая 2024</span>
+                                <span class="news-category">Индустрия</span>
+                            </div>
+                            <h3 class="news-title">Новые технологии в разработке игр</h3>
+                            <p class="news-excerpt">AI для создания реалистичных NPC становится стандартом.</p>
+                            <span class="news-link">Читать полностью →</span>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image">
+                            <div class="news-image-placeholder">💎</div>
+                        </div>
+                        <div class="news-content">
+                            <div class="news-meta">
+                                <span class="news-date">10 мая 2024</span>
+                                <span class="news-category">Инди</span>
+                            </div>
+                            <h3 class="news-title">Инди-хит года получил награду критиков</h3>
+                            <p class="news-excerpt">Небольшая студия создала шедевр без большого бюджета.</p>
+                            <span class="news-link">Читать полностью →</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="contact" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Свяжитесь с нами</h1>
+                <p class="page-description">Мы всегда рады обратной связи</p>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-wrapper">
+                    <div class="contact-form-container">
+                        <h2 class="section-title" style="text-align: left; font-size: 1.5rem;">Форма обратной связи</h2>
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="name" class="form-label">Ваше имя *</label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="Введите ваше имя" required>
+                                <span class="error-message" id="nameError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="example@mail.com" required>
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject" class="form-label">Тема сообщения *</label>
+                                <select id="subject" name="subject" class="form-input" required>
+                                    <option value="">Выберите тему</option>
+                                    <option value="general">Общий вопрос</option>
+                                    <option value="partnership">Сотрудничество</option>
+                                    <option value="bug">Сообщить об ошибке</option>
+                                    <option value="suggestion">Предложение</option>
+                                </select>
+                                <span class="error-message" id="subjectError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message" class="form-label">Сообщение *</label>
+                                <textarea id="message" name="message" class="form-input form-textarea" placeholder="Введите ваше сообщение" rows="6" required></textarea>
+                                <span class="error-message" id="messageError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="agreement" name="agreement" required>
+                                    <span>Я согласен с обработкой персональных данных *</span>
+                                </label>
+                                <span class="error-message" id="agreementError"></span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-submit">Отправить сообщение</button>
+                            
+                            <div class="form-message success" id="successMessage" style="display: none;">
+                                ✅ Сообщение успешно отправлено! Мы свяжемся с вами в ближайшее время.
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="contact-info">
+                        <h2 class="section-title" style="text-align: left; font-size: 1.5rem;">Контактная информация</h2>
+                        
+                        <div class="info-block">
+                            <div class="info-icon">📧</div>
+                            <div class="info-content">
+                                <h3 class="info-title">Email</h3>
+                                <p class="info-text">info@gamezone.ru</p>
+                                <p class="info-text">support@gamezone.ru</p>
+                            </div>
+                        </div>
+
+                        <div class="info-block">
+                            <div class="info-icon">📞</div>
+                            <div class="info-content">
+                                <h3 class="info-title">Телефон</h3>
+                                <p class="info-text">+7 (999) 123-45-67</p>
+                                <p class="info-text">Пн-Пт: 10:00 - 19:00</p>
+                            </div>
+                        </div>
+
+                        <div class="info-block">
+                            <div class="info-icon">📍</div>
+                            <div class="info-content">
+                                <h3 class="info-title">Адрес</h3>
+                                <p class="info-text">г. Москва</p>
+                                <p class="info-text">ул. Примерная, д. 123</p>
+                            </div>
+                        </div>
+
+                        <div class="info-block">
+                            <div class="info-icon">💬</div>
+                            <div class="info-content">
+                                <h3 class="info-title">Социальные сети</h3>
+                                <div class="social-links-vertical">
+                                    <a href="#" class="social-link-vertical">VKontakte</a>
+                                    <a href="#" class="social-link-vertical">Telegram</a>
+                                    <a href="#" class="social-link-vertical">YouTube</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Как часто вы публикуете новые обзоры?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Мы публикуем новые обзоры игр минимум 2-3 раза в неделю.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Можно ли предложить игру для обзора?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Конечно! Напишите нам через форму обратной связи, выбрав тему "Предложение".</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Как стать автором на GameZone?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Отправьте нам письмо с примерами ваших работ на email: info@gamezone.ru</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>Как долго обрабатываются сообщения?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Мы отвечаем на все сообщения в течение 24-48 часов в рабочие дни.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">GameZone</h3>
+                    <p class="footer-text">Ваш надежный источник информации о мире видеоигр.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">VK</a>
+                        <a href="#" class="social-link">TG</a>
+                        <a href="#" class="social-link">YT</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Навигация</h4>
+                    <ul class="footer-links">
+                        <li><span onclick="showPage('home')">Главная</span></li>
+                        <li><span onclick="showPage('about')">О проекте</span></li>
+                        <li><span onclick="showPage('games')">Каталог игр</span></li>
+                        <li><span onclick="showPage('news')">Новости</span></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-subtitle">Контакты</h4>
+                    <ul class="footer-links">
+                        <li>Email: info@gamezone.ru</li>
+                        <li>Телефон: +7 (999) 123-45-67</li>
+                        <li><span onclick="showPage('contact')">Форма обратной связи</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 GameZone. Все права защищены.</p>
+                <p>Создано в образовательных целях.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn">↑</button>
+
+    <script>
+	
+        function showPage(pageId) {
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            document.getElementById('burger').classList.remove('active');
+            document.getElementById('navMenu').classList.remove('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const pageId = link.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+
+        
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('navMenu');
+        
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!burger.contains(e.target) && !navMenu.contains(e.target)) {
+                burger.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+        });
+
+        
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const gameCards = document.querySelectorAll('#gamesGrid .game-card');
+        const noResults = document.getElementById('noResults');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                let visibleCount = 0;
+                
+                gameCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                        card.style.animation = 'fadeIn 0.5s ease';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            });
+        });
+
+        
+        const modal = document.getElementById('gameModal');
+        const modalBody = document.getElementById('modalBody');
+        
+        const gamesData = {
+            game1: {
+                title: 'Cyber Warriors 2077',
+                rating: '9.5/10',
+                genre: 'Action',
+                year: '2023',
+                platforms: 'PC, PS5, Xbox',
+                description: 'Cyber Warriors 2077 - это футуристический шутер от первого лица с открытым миром. Игра предлагает захватывающий сюжет о корпоративных войнах в мегаполисе будущего.',
+                features: ['Огромный открытый мир', 'Система кибер-модификаций', 'Нелинейный сюжет', 'Динамичные перестрелки'],
+                pros: 'Отличная графика, интересный сюжет, свобода действий',
+                cons: 'Высокие системные требования'
+            },
+            game2: {
+                title: 'Fantasy Legends',
+                rating: '9.8/10',
+                genre: 'RPG',
+                year: '2023',
+                platforms: 'PC, PS5, Xbox, Switch',
+                description: 'Эпическая RPG в фэнтезийном мире с тысячами квестов. Создайте своего персонажа и отправьтесь в невероятное приключение.',
+                features: ['Более 200 часов игрового процесса', 'Сложная система развития', 'Богатый сюжет с выборами', 'Красочный мир'],
+                pros: 'Глубокий сюжет, отличная проработка мира',
+                cons: 'Сложная для новичков'
+            },
+            game3: {
+                title: 'Empire Builder',
+                rating: '8.7/10',
+                genre: 'Strategy',
+                year: '2024',
+                platforms: 'PC',
+                description: 'Стратегическая игра о строительстве империи. Управляйте ресурсами и захватывайте территории.',
+                features: ['Глубокая экономика', 'Дипломатия и торговля', 'Военные кампании', 'Мультиплеер'],
+                pros: 'Стратегическая глубина, реиграбельность',
+                cons: 'Крутая кривая обучения'
+            },
+            game4: {
+                title: 'Battle Royale Arena',
+                rating: '8.8/10',
+                genre: 'Action',
+                year: '2024',
+                platforms: 'PC, Mobile',
+                description: 'Королевская битва с уникальными персонажами и способностями.',
+                features: ['Уникальные персонажи', 'Динамичный геймплей', 'Сезонный контент'],
+                pros: 'Динамичность, разнообразие',
+                cons: 'Микротранзакции'
+            },
+            game5: {
+                title: 'Dragon Quest Chronicles',
+                rating: '9.2/10',
+                genre: 'RPG',
+                year: '2023',
+                platforms: 'PS5, Switch',
+                description: 'Классическая JRPG с пошаговыми боями и захватывающей историей.',
+                features: ['Пошаговые бои', 'Классический стиль', 'Глубокий сюжет'],
+                pros: 'Атмосфера, сюжет',
+                cons: 'Устаревшая механика для некоторых'
+            },
+            game6: {
+                title: 'Tactical Commander',
+                rating: '8.5/10',
+                genre: 'Strategy',
+                year: '2023',
+                platforms: 'PC, Xbox',
+                description: 'Тактическая стратегия с реалистичной системой боя.',
+                features: ['Реалистичная физика', 'Тактическое планирование', 'Мультиплеер'],
+                pros: 'Глубокий геймплей',
+                cons: 'Требует времени на освоение'
+            },
+            game7: {
+                title: 'Lost Island Mystery',
+                rating: '8.9/10',
+                genre: 'Adventure',
+                year: '2024',
+                platforms: 'PC, PS5, Xbox',
+                description: 'Исследуйте таинственный остров и раскройте его секреты.',
+                features: ['Открытый мир', 'Головоломки', 'Интересный сюжет'],
+                pros: 'Атмосфера, загадки',
+                cons: 'Короткая основная история'
+            },
+            game8: {
+                title: 'Pro Soccer 2024',
+                rating: '8.6/10',
+                genre: 'Sports',
+                year: '2024',
+                platforms: 'All platforms',
+                description: 'Реалистичный футбольный симулятор.',
+                features: ['Лицензированные команды', 'Карьерный режим', 'Онлайн'],
+                pros: 'Реализм, лицензии',
+                cons: 'Ежегодные выпуски с минимумом изменений'
+            },
+            game9: {
+                title: 'Street Basketball',
+                rating: '8.3/10',
+                genre: 'Sports',
+                year: '2023',
+                platforms: 'PC, Mobile',
+                description: 'Динамичный уличный баскетбол.',
+                features: ['Аркадный геймплей', 'Кастомизация', 'Онлайн режимы'],
+                pros: 'Весёлый геймплей',
+                cons: 'Однообразность со временем'
+            }
+        };
+        
+        function openModal(gameId) {
+            const game = gamesData[gameId];
+            if (!game) return;
+            
+            modalBody.innerHTML = `
+                <h2 style="font-family: var(--font-heading); color: var(--secondary-color); margin-bottom: 1rem;">${game.title}</h2>
+                <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                    <span style="background: var(--primary-color); color: white; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.875rem;">${game.genre}</span>
+                    <span style="color: #FFD700; font-weight: 600;">⭐ ${game.rating}</span>
+                    <span style="color: #6c757d;">🗓 ${game.year}</span>
+                </div>
+                <p style="color: #6c757d; margin-bottom: 1.5rem; line-height: 1.8;">${game.description}</p>
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">Платформы:</h3>
+                    <p style="color: #6c757d;">${game.platforms}</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="font-weight: 600; margin-bottom: 0.75rem; color: var(--secondary-color);">Особенности:</h3>
+                    <ul style="list-style: none; padding-left: 0;">
+                        ${game.features.map(f => `<li style="color: #6c757d; margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative;"><span style="position: absolute; left: 0;">✓</span>${f}</li>`).join('')}
+                    </ul>
+                </div>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem; color: var(--success-color);">Плюсы:</h3>
+                    <p style="color: #6c757d;">${game.pros}</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px;">
+                    <h3 style="font-weight: 600; margin-bottom: 0.5rem; color: var(--error-color);">Минусы:</h3>
+                    <p style="color: #6c757d;">${game.cons}</p>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+        });
+
+        
+        const contactForm = document.getElementById('contactForm');
+        
+        if (contactForm) {
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const subjectInput = document.getElementById('subject');
+            const messageInput = document.getElementById('message');
+            const agreementInput = document.getElementById('agreement');
+            
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const subjectError = document.getElementById('subjectError');
+            const messageError = document.getElementById('messageError');
+            const agreementError = document.getElementById('agreementError');
+            const successMessage = document.getElementById('successMessage');
+            
+            function validateEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+            
+            function showError(input, errorElement, message) {
+                input.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.classList.add('show');
+            }
+            
+            function hideError(input, errorElement) {
+                input.classList.remove('error');
+                errorElement.textContent = '';
+                errorElement.classList.remove('show');
+            }
+            
+            nameInput.addEventListener('input', () => {
+                if (nameInput.value.trim().length < 2) {
+                    showError(nameInput, nameError, 'Имя должно содержать минимум 2 символа');
+                } else {
+                    hideError(nameInput, nameError);
+                }
+            });
+            
+            emailInput.addEventListener('input', () => {
+                if (!validateEmail(emailInput.value)) {
+                    showError(emailInput, emailError, 'Введите корректный email');
+                } else {
+                    hideError(emailInput, emailError);
+                }
+            });
+            
+            subjectInput.addEventListener('change', () => {
+                if (subjectInput.value === '') {
+                    showError(subjectInput, subjectError, 'Выберите тему сообщения');
+                } else {
+                    hideError(subjectInput, subjectError);
+                }
+            });
+            
+            messageInput.addEventListener('input', () => {
+                if (messageInput.value.trim().length < 10) {
+                    showError(messageInput, messageError, 'Сообщение должно содержать минимум 10 символов');
+                } else {
+                    hideError(messageInput, messageError);
+                }
+            });
+            
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+                
+                if (nameInput.value.trim().length < 2) {
+                    showError(nameInput, nameError, 'Имя должно содержать минимум 2 символа');
+                    isValid = false;
+                }
+                
+                if (!validateEmail(emailInput.value)) {
+                    showError(emailInput, emailError, 'Введите корректный email');
+                    isValid = false;
+                }
+                
+                if (subjectInput.value === '') {
+                    showError(subjectInput, subjectError, 'Выберите тему сообщения');
+                    isValid = false;
+                }
+                
+                if (messageInput.value.trim().length < 10) {
+                    showError(messageInput, messageError, 'Сообщение должно содержать минимум 10 символов');
+                    isValid = false;
+                }
+                
+                if (!agreementInput.checked) {
+                    showError(agreementInput, agreementError, 'Необходимо согласие на обработку данных');
+                    isValid = false;
+                } else {
+                    hideError(agreementInput, agreementError);
+                }
+                
+                if (isValid) {
+                    successMessage.style.display = 'block';
+                    contactForm.reset();
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 5000);
+                }
+            });
+        }
+
+        
+        const newsletterForm = document.getElementById('newsletterForm');
+        
+        if (newsletterForm) {
+            const newsletterEmail = document.getElementById('newsletterEmail');
+            const newsletterMessage = document.getElementById('newsletterMessage');
+            
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailValue = newsletterEmail.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!emailRegex.test(emailValue)) {
+                    newsletterMessage.className = 'form-message error';
+                    newsletterMessage.textContent = '❌ Введите корректный email';
+                    newsletterMessage.style.display = 'block';
+                } else {
+                    newsletterMessage.className = 'form-message success';
+                    newsletterMessage.textContent = '✅ Спасибо за подписку!';
+                    newsletterMessage.style.display = 'block';
+                    newsletterForm.reset();
+                    setTimeout(() => {
+                        newsletterMessage.style.display = 'none';
+                    }, 5000);
+                }
+            });
+        }
+
+        
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        
+        function animateCounters() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target >= 1000 ? (target / 1000) + 'K+' : target + '+';
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+        
+        // Запуск анимации счетчиков при видимости
+        const statsSection = document.querySelector('.stats');
+        let countersAnimated = false;
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    animateCounters();
+                    countersAnimated = true;
+                }
+            });
+        });
+        
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        
+        console.log('%c🎮 GameZone SPA', 'font-size: 20px; font-weight: bold; color: #6C63FF;');
+        console.log('%cВсе страницы в одном файле!', 'font-size: 14px; color: #28A745;');
+    </script>
+</body>
+</html>
